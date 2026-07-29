@@ -1,6 +1,7 @@
 "use client";
 
-import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
+import { Github, Gitlab, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
@@ -29,6 +30,16 @@ export function Hero() {
           variants={staggerContainer}
         >
           <motion.div variants={fadeInUp} transition={{ duration: 0.5 }}>
+            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden ring-2 ring-border mb-6">
+              <Image
+                src="/profile.jpg"
+                alt="Vlad-Ioan Paunescu"
+                width={200}
+                height={200}
+                className="w-full h-full object-cover"
+                priority
+              />
+            </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
               Vlad-Ioan Paunescu
             </h1>
@@ -36,7 +47,7 @@ export function Hero() {
               Software Engineer
             </p>
             <p className="text-muted-foreground mt-2 text-lg">
-              Model-Based Development & Automotive Systems
+              Model-Based Development, Automotive Systems & Web Development
             </p>
           </motion.div>
 
@@ -93,6 +104,11 @@ export function Hero() {
                 label: "LinkedIn",
               },
               {
+                href: "https://gitlab.com/vladdpaunescu",
+                icon: Gitlab,
+                label: "GitLab",
+              },
+              {
                 href: "mailto:vlad.paunescu.96@gmail.com",
                 icon: Mail,
                 label: "Email",
@@ -102,8 +118,8 @@ export function Hero() {
               <motion.a
                 key={social.label}
                 href={social.href}
-                target={social.label === "GitHub" || social.label === "LinkedIn" ? "_blank" : undefined}
-                rel={social.label === "GitHub" || social.label === "LinkedIn" ? "noopener noreferrer" : undefined}
+                target={social.label !== "Email" && social.label !== "Phone" ? "_blank" : undefined}
+                rel={social.label !== "Email" && social.label !== "Phone" ? "noopener noreferrer" : undefined}
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={social.label}
                 whileHover={{ scale: 1.2, rotate: 5 }}
@@ -136,8 +152,11 @@ export function Hero() {
             <span className="text-foreground font-medium">
               model-based development
             </span>{" "}
-            within automotive systems. I have contributed to real-world projects
-            involving system integration, tooling, and workflow optimization.
+            within automotive systems, as well as{" "}
+            <span className="text-foreground font-medium">web development</span>.
+            I have contributed to real-world projects involving system
+            integration, tooling, workflow optimization, and building modern
+            web applications.
           </motion.p>
 
           <motion.p

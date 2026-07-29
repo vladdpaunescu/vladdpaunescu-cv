@@ -8,7 +8,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: 'Vlad-Ioan Paunescu | Software Engineer',
-  description: 'Software Engineer specializing in automotive systems, model-based development, and CI/CD automation. Experienced in MATLAB/Simulink, Python, C++, and ISO 26262/AUTOSAR standards.',
+  description: 'Software Engineer specializing in automotive systems, model-based development, and web development. Experienced in MATLAB/Simulink, Python, C++, TypeScript/React, and ISO 26262/AUTOSAR standards.',
   generator: 'v0.app',
   icons: {
     icon: [
