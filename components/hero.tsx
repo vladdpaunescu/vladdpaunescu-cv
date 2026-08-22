@@ -58,7 +58,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <ul className="space-y-3">
-              {["Experience", "Skills", "Projects", "Education"].map(
+              {["Experience", "Skills", "Projects", "Education", "Languages"].map(
                 (item, index) => (
                   <motion.li
                     key={item}
@@ -142,6 +142,67 @@ export function Hero() {
           animate="animate"
           variants={staggerContainer}
         >
+          <motion.div
+            className="rounded-lg border border-border/50 bg-card/30 overflow-hidden"
+            variants={fadeInUp}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            whileHover={{ y: -4 }}
+          >
+            <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/50">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+              <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+              <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+              <span className="ml-3 text-xs text-muted-foreground font-mono">
+                about.ts
+              </span>
+            </div>
+            <pre className="p-4 text-sm font-mono leading-relaxed overflow-x-auto">
+              <code>
+                <span className="text-muted-foreground/70 italic">
+                  {"// currently building"}
+                </span>
+                {"\n"}
+                {"const "}
+                <span className="text-foreground font-medium">engineer</span>
+                {" = {\n"}
+                {"  "}
+                <span className="text-primary">name</span>
+                {": "}
+                <span className="text-amber-300/90">
+                  &quot;Vlad-Ioan Paunescu&quot;
+                </span>
+                {",\n  "}
+                <span className="text-primary">role</span>
+                {": "}
+                <span className="text-amber-300/90">
+                  &quot;Software Engineer&quot;
+                </span>
+                {",\n  "}
+                <span className="text-primary">stack</span>
+                {": ["}
+                <span className="text-amber-300/90">&quot;React&quot;</span>
+                {", "}
+                <span className="text-amber-300/90">&quot;Next.js&quot;</span>
+                {", "}
+                <span className="text-amber-300/90">
+                  &quot;TypeScript&quot;
+                </span>
+                {"],\n  "}
+                <span className="text-primary">focus</span>
+                {": ["}
+                <span className="text-amber-300/90">
+                  &quot;automotive systems&quot;
+                </span>
+                {", "}
+                <span className="text-amber-300/90">
+                  &quot;web dev&quot;
+                </span>
+                {"],\n"}
+                {"};"}
+              </code>
+            </pre>
+          </motion.div>
+
           <motion.p
             className="text-lg leading-relaxed text-muted-foreground"
             variants={fadeInUp}
@@ -153,10 +214,10 @@ export function Hero() {
               model-based development
             </span>{" "}
             within automotive systems, as well as{" "}
-            <span className="text-foreground font-medium">web development</span>.
-            I have contributed to real-world projects involving system
-            integration, tooling, workflow optimization, and building modern
-            web applications.
+            <span className="text-foreground font-medium">
+              web development
+            </span>
+            .
           </motion.p>
 
           <motion.p
@@ -164,17 +225,23 @@ export function Hero() {
             variants={fadeInUp}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            At my previous role at{" "}
-            <span className="text-primary font-medium">e-novation GmbH</span>,
-            I contributed to the development and integration of software
-            components across{" "}
+            My path started with a{" "}
+            <span className="text-foreground font-medium">
+              web development apprenticeship
+            </span>{" "}
+            at Digital Nation, followed by over two years at{" "}
+            <span className="text-primary font-medium">e-novation GmbH</span>{" "}
+            on{" "}
             <span className="text-foreground font-medium">
               7 automotive projects
             </span>{" "}
-            for OEM and Tier 1 customers, working with industry standards such
-            as{" "}
+            under{" "}
             <span className="text-foreground font-medium">ISO 26262</span> and{" "}
-            <span className="text-foreground font-medium">AUTOSAR</span>.
+            <span className="text-foreground font-medium">AUTOSAR</span>. I&apos;m
+            now leading a team of 6 as{" "}
+            <span className="text-primary font-medium">Project Manager</span>{" "}
+            on HeRo, an HR platform for{" "}
+            <span className="text-foreground font-medium">BEST Brasov</span>.
           </motion.p>
 
           <motion.p
@@ -182,13 +249,8 @@ export function Hero() {
             variants={fadeInUp}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
-            I&apos;m comfortable taking ownership of tasks, collaborating in
-            team environments, and adapting quickly to new technologies. I focus
-            on building{" "}
-            <span className="text-foreground font-medium">
-              efficient solutions
-            </span>{" "}
-            and understanding systems at a deeper level.
+            I&apos;m comfortable taking ownership, collaborating across teams,
+            and adapting quickly to new technologies.
           </motion.p>
 
           <motion.div

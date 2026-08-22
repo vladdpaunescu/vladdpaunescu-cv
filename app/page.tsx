@@ -3,6 +3,7 @@ import { Experience } from "@/components/experience";
 import { Skills } from "@/components/skills";
 import { Projects } from "@/components/projects";
 import { Education } from "@/components/education";
+import { Languages } from "@/components/languages";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <Skills />
       <Projects />
       <Education />
+      <Languages />
       <Footer />
     </main>
   );
