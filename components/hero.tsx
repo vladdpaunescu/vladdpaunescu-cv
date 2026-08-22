@@ -44,7 +44,7 @@ export function Hero() {
               Vlad-Ioan Paunescu
             </h1>
             <p className="text-xl md:text-2xl text-primary mt-3 font-medium">
-              Software Engineer
+              Junior Software Engineer
             </p>
             <p className="text-muted-foreground mt-2 text-lg">
               Model-Based Development, Automotive Systems & Web Development

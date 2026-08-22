@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 
 interface ExperienceItem {
   period: string;
+  experience: string;
   title: string;
   company: string;
   description: string[];
@@ -13,7 +14,22 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    period: "July 2025 — April 2026",
+    period: "July 2026 — Present",
+    experience: "2 Months",
+    title: "Project Manager - HeRo - HR Platform",
+    company: "BEST Brasov",
+    description: [
+      "Leading a team of 6 in the development and deployment of an internal HR platform for BEST Brasov, overseeing all phases from concept to deployment.",
+      "Managing project timelines, resources, and deliverables to ensure successful project completion.",
+      "Facilitating communication between team members and stakeholders to align project goals and expectations.",
+      "Implementing agile methodologies to enhance team productivity and project efficiency.",
+      "Conducting regular code reviews and providing feedback to ensure code quality and adherence to best practices.",
+    ],
+    skills: ["Project Management", "Team Leadership", "Agile Methodologies", "HR Platform Development"],
+  },
+  {
+    period: "July 2024 — July 2026",
+    experience: "2 Years",
     title: "Junior Software Engineer",
     company: "e-novation GmbH",
     description: [
@@ -36,7 +52,8 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
-    period: "March 2025 — July 2025",
+    period: "March 2024 — July 2024",
+    experience: "5 Months",
     title: "Software Developer Apprenticeship",
     company: "e-novation GmbH",
     description: [
@@ -48,6 +65,19 @@ const experiences: ExperienceItem[] = [
       "Collaborated with team members to deliver functional solutions aligned with project requirements",
     ],
     skills: ["REST API", "IBM DOORS", "Full-stack Development", "Automation"],
+  },
+  {
+    period: "September 2023 — January 2024",
+    experience: "5 Months",
+    title: "Web Development Apprenticeship",
+    company: "Digital Nation",
+    description: [
+      "Generația Tech alumni, the national program for IT & digital skills development run by Digital Nation in partnership with top companies in Romania",
+      "Completed the Web Development track, learning to build landing pages for simple to medium-complexity requests",
+      "Built site functionality using WordPress plugins and integrated custom HTML templates into WordPress websites",
+      "Active member of the Digital Nation community, developing teamwork, effective communication, autonomy, proactivity, and solution-oriented thinking",
+    ],
+    skills: ["Web Development", "WordPress", "HTML", "Romanian"],
   },
 ];
 
@@ -103,6 +133,8 @@ export function Experience() {
             >
               <div className="text-sm text-muted-foreground font-mono">
                 {exp.period}
+                <br />
+                {exp.experience}
               </div>
 
               <div className="space-y-4">

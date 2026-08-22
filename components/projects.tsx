@@ -18,15 +18,13 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: "HERO - HR Platform",
+    name: "HeRo - HR Platform",
     description:
       "Internal platform for BEST Brasov to monitor and manage human resources across the organization. Leading a team of 6 as Project Manager through the Concept, Development & Testing, and Deployment phases.",
     url: "https://github.com/bestbrasov/hero-bestbrasov",
     organization: "BEST Brasov",
     status: "Active",
     role: "Project Manager",
-    team: "Team of 6",
-    phase: "Development & Testing",
     tags: ["Project Management", "HR Platform", "Team Leadership"],
   },
   {
@@ -34,7 +32,9 @@ const projects: Project[] = [
     description:
       "Official website for Moeciu de Jos School, extended with a private intranet platform for admins, teachers, and students. Built as a team project across two college courses, it now includes role-based management of grades, attendance, and class assignments on top of the public site.",
     url: "https://github.com/vladdpaunescu/moeciu-school",
-    period: "College Project",
+    role: "Sofware Developer",
+    organization: "Universitatea Transilvania din Brașov",
+    period: "Feb 2026 - May 2026",
     tags: ["Next.js", "TypeScript", "Supabase", "Full-Stack"],
   },
   {
@@ -42,14 +42,16 @@ const projects: Project[] = [
     description:
       "As part of the Robotics course, developed a robot inspired by the character TARS from the movie Interstellar. This project required integrating knowledge in mechanics, electronics, and computer science.",
     organization: "Universitatea Transilvania din Brașov",
+    role: "Software Developer, 3D Design Engineer",
     period: "Nov 2024 - Jan 2025",
-    tags: ["Robotics", "Mechanics", "Electronics", "Project Management"],
+    tags: ["Robotics", "Mechanics", "Electronics", "Project Management", "3D Design"],
   },
   {
     name: "Data Processing: Asymmetric & Symmetric Keys in SQL",
     description:
       "Academic research exploring cryptographic security in SQL databases, focused on symmetric and asymmetric encryption - analyzing their principles, algorithms, performance, and practical implementations, including real-world SQL key management and post-quantum cryptography.",
     organization: "Universitatea Transilvania din Brașov",
+    role: "Researcher",
     period: "Mar 2024 - May 2024",
     tags: ["Cybersecurity", "SQL", "Cryptography"],
   },

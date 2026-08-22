@@ -5,6 +5,7 @@ import {
   Code2,
   GitBranch,
   Container,
+  Globe,
   Settings,
   Shield,
   Wrench,
@@ -33,6 +34,18 @@ const skillCategories: SkillCategory[] = [
     icon: <Code2 className="w-5 h-5" />,
     title: "Scripting & Automation",
     skills: ["Bash", "Python", "C/C++", "Java", "Tooling Development"],
+  },
+  {
+    icon: <Globe className="w-5 h-5" />,
+    title: "Web Development",
+    skills: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "REST API",
+      "Supabase",
+    ],
   },
   {
     icon: <GitBranch className="w-5 h-5" />,
@@ -110,7 +123,7 @@ export function Skills() {
         </motion.h2>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="flex flex-wrap justify-center gap-6"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -121,7 +134,7 @@ export function Skills() {
               key={index}
               variants={cardVariants}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="p-6 rounded-lg bg-card/30 border border-border/50 hover:border-primary/30 transition-colors group"
+              className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] p-6 rounded-lg bg-card/30 border border-border/50 hover:border-primary/30 transition-colors group"
             >
               <div className="flex items-center gap-3 mb-4">
                 <motion.div

@@ -8,9 +8,6 @@ export function Footer() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-center md:text-left">
-            <p className="text-muted-foreground text-sm">
-              Built with Next.js and Tailwind CSS
-            </p>
             <p className="text-muted-foreground text-sm mt-1">
               © {new Date().getFullYear()} Vlad-Ioan Paunescu. All rights
               reserved.
