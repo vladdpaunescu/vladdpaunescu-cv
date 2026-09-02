@@ -33,7 +33,7 @@ const skillCategories: SkillCategory[] = [
   {
     icon: <Code2 className="w-5 h-5" />,
     title: "Scripting & Automation",
-    skills: ["Bash", "Python", "C/C++", "Java", "Tooling Development"],
+    skills: ["Bash", "Python", "C/C++", "C#", "Java", "Tooling Development"],
   },
   {
     icon: <Globe className="w-5 h-5" />,
