@@ -28,6 +28,15 @@ const projects: Project[] = [
     tags: ["Project Management", "HR Platform", "Team Leadership"],
   },
   {
+    name: "Evergreen Brides Website",
+    description:
+      "Marketing website for Evergreen Brides, a bridal wear business, showcasing dresses, services, and contact information.",
+    url: "https://github.com/evergreenbrides/evergreen-website",
+    role: "Freelance Web Developer",
+    period: "Jan 2026 - Feb 2026",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
     name: "Moeciu School — Website & Intranet Platform",
     description:
       "Official website for Moeciu de Jos School, extended with a private intranet platform for admins, teachers, and students. Built as a team project across two college courses, it now includes role-based management of grades, attendance, and class assignments on top of the public site.",
@@ -41,6 +50,7 @@ const projects: Project[] = [
     name: "TARS Robot",
     description:
       "As part of the Robotics course, developed a robot inspired by the character TARS from the movie Interstellar. This project required integrating knowledge in mechanics, electronics, and computer science.",
+    url: "https://github.com/vladdpaunescu/tars-robot",
     organization: "Universitatea Transilvania din Brașov",
     role: "Software Developer, 3D Design Engineer",
     period: "Nov 2024 - Jan 2025",
@@ -83,7 +93,7 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           {projects.map((project, index) => {
             const CardIcon = project.url ? Github : GraduationCap;
 
@@ -98,7 +108,7 @@ export function Projects() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={project.url ? { y: -5 } : undefined}
-                className={`group block p-6 rounded-lg bg-card border border-border transition-all ${
+                className={`group block p-6 rounded-lg bg-card border border-border transition-all w-full md:w-[calc(50%-0.75rem)] ${
                   project.url
                     ? "hover:border-primary/50 cursor-pointer"
                     : "cursor-default"
