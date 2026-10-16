@@ -1,51 +1,32 @@
-"use client";
+import { Section } from "@/components/section";
 
-import { motion } from "framer-motion";
+interface Language {
+  name: string;
+  level: string;
+  certificate?: string;
+}
 
-const languages = [
+const languages: Language[] = [
   { name: "Romanian", level: "Native" },
-  { name: "English", level: "Advanced" },
+  { name: "English", level: "Advanced", certificate: "Cambridge English Level 1 Certificate in ESOL International (B2), Dec 2021" },
   { name: "French", level: "Beginner" },
   { name: "German", level: "Beginner" },
 ];
 
 export function Languages() {
   return (
-    <section id="languages" className="px-6 md:px-12 lg:px-24 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-sm uppercase tracking-widest text-muted-foreground mb-12"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          Languages
-        </motion.h2>
-
-        <motion.div
-          className="p-6 rounded-lg bg-card/30 border border-border/50"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {languages.map((lang, index) => (
-              <motion.div
-                key={lang.name}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-              >
-                <p className="text-foreground font-medium">{lang.name}</p>
-                <p className="text-sm text-muted-foreground">{lang.level}</p>
-              </motion.div>
-            ))}
+    <Section id="languages" title="Languages">
+      <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-5">
+        {languages.map((lang) => (
+          <div key={lang.name} className="border-l-2 border-border pl-4">
+            <dt className="font-semibold text-foreground">{lang.name}</dt>
+            <dd className="text-sm text-muted-foreground">{lang.level}</dd>
+            {lang.certificate && (
+              <dd className="mt-1 text-sm text-signal">{lang.certificate}</dd>
+            )}
           </div>
-        </motion.div>
-      </div>
-    </section>
+        ))}
+      </dl>
+    </Section>
   );
 }

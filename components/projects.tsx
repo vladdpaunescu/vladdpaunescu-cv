@@ -1,7 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ExternalLink, Github, GraduationCap } from "lucide-react";
+import { Github } from "lucide-react";
+import { Section } from "@/components/section";
 
 interface Project {
   name: string;
@@ -41,7 +39,7 @@ const projects: Project[] = [
     description:
       "Official website for Moeciu de Jos School, extended with a private intranet platform for admins, teachers, and students. Built as a team project across two college courses, it now includes role-based management of grades, attendance, and class assignments on top of the public site.",
     url: "https://github.com/vladdpaunescu/moeciu-school",
-    role: "Sofware Developer",
+    role: "Software Developer",
     organization: "Universitatea Transilvania din Brașov",
     period: "Feb 2026 - May 2026",
     tags: ["Next.js", "TypeScript", "Supabase", "Full-Stack"],
@@ -67,129 +65,71 @@ const projects: Project[] = [
   },
 ];
 
-const languageColors: Record<string, string> = {
-  "Jupyter Notebook": "bg-orange-500",
-  TypeScript: "bg-blue-500",
-  Python: "bg-yellow-500",
-  JavaScript: "bg-yellow-400",
-  PHP: "bg-indigo-500",
-  CSS: "bg-pink-500",
-};
-
 export function Projects() {
   return (
-    <section id="projects" className="py-24">
-      <div className="container mx-auto px-6 lg:px-12 max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
-        >
-          <h2 className="text-2xl font-bold text-foreground mb-2">Projects</h2>
-          <p className="text-muted-foreground">
-            A selection of personal and academic projects
-          </p>
-        </motion.div>
+    <Section id="projects" title="Projects">
+      <p className="text-muted-foreground mb-6">
+        A selection of personal and academic projects.
+      </p>
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {projects.map((project, index) => {
-            const CardIcon = project.url ? Github : GraduationCap;
+      <ul className="border-t border-border">
+        {projects.map((project) => (
+          <li key={project.name} className="group relative py-6 md:py-8 border-b border-border">
+            <span
+              aria-hidden="true"
+              className="absolute -left-4 md:-left-6 top-6 md:top-8 bottom-6 md:bottom-8 w-[2px] rounded-full bg-primary origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-300 motion-reduce:transition-none"
+            />
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h3 className="font-stretch-semi-expanded text-lg md:text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                {project.name}
+              </h3>
+              {project.status === "Active" && (
+                <span className="inline-flex items-center gap-2 text-sm text-primary">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-primary animate-lamp"
+                  />
+                  Active
+                </span>
+              )}
+            </div>
 
-            return (
-              <motion.a
-                key={project.name}
-                href={project.url}
-                target={project.url ? "_blank" : undefined}
-                rel={project.url ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={project.url ? { y: -5 } : undefined}
-                className={`group block p-6 rounded-lg bg-card border border-border transition-all w-full md:w-[calc(50%-0.75rem)] ${
-                  project.url
-                    ? "hover:border-primary/50 cursor-pointer"
-                    : "cursor-default"
-                }`}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <CardIcon className="w-5 h-5 text-muted-foreground" />
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {project.name}
-                    </h3>
-                    {project.status === "Active" && (
-                      <span className="flex items-center gap-1.5 px-2 py-0.5 text-xs rounded-full bg-green-500/10 text-green-500">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                        Active
-                      </span>
-                    )}
-                  </div>
-                  {project.url && (
-                    <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                  )}
-                </div>
+            <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+              {project.role && <span className="text-foreground/80">{project.role}</span>}
+              {project.organization && <span>{project.organization}</span>}
+              {project.period && <span className="tabular-nums">{project.period}</span>}
+            </div>
 
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
+            <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
 
-                {(project.role || project.team || project.phase) && (
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-xs text-muted-foreground">
-                    {project.role && <span>Role: {project.role}</span>}
-                    {project.team && <span>{project.team}</span>}
-                    {project.phase && <span>Current phase: {project.phase}</span>}
-                  </div>
-                )}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+              <p className="text-signal">{project.tags.join(" / ")}</p>
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex items-center gap-2 font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary transition-colors"
+                >
+                  <Github className="w-4 h-4 transition-transform group-hover/link:-rotate-12 motion-reduce:transition-none" aria-hidden="true" />
+                  Source code
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 text-xs rounded bg-secondary text-secondary-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  {project.tags[0] && languageColors[project.tags[0]] && (
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`w-3 h-3 rounded-full ${languageColors[project.tags[0]]}`}
-                      />
-                      <span>{project.tags[0]}</span>
-                    </div>
-                  )}
-                  {project.organization && <span>{project.organization}</span>}
-                  {project.period && <span>{project.period}</span>}
-                </div>
-              </motion.a>
-            );
-          })}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-8 text-center"
-        >
-          <a
-            href="https://github.com/vladdpaunescu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <span>View all projects on GitHub</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </motion.div>
-      </div>
-    </section>
+      <a
+        href="https://github.com/vladdpaunescu"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block mt-6 text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-primary transition-colors"
+      >
+        All projects on GitHub
+      </a>
+    </Section>
   );
 }

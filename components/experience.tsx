@@ -1,7 +1,8 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { Section } from "@/components/section";
 
 interface ExperienceItem {
   period: string;
@@ -81,108 +82,91 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
+function TimelineDot({ current }: { current: boolean }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.span
+      aria-hidden="true"
+      className="absolute -left-[4px] top-1.5 size-[9px] rounded-full border-2 border-primary"
+      initial={{ backgroundColor: "#12202b", boxShadow: "0 0 0 0 rgba(240,166,60,0)" }}
+      whileInView={{
+        backgroundColor: "#f0a63c",
+        boxShadow: current
+          ? "0 0 12px 2px rgba(240,166,60,0.6)"
+          : "0 0 6px 0 rgba(240,166,60,0.35)",
+      }}
+      viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+      transition={{ duration: reduceMotion ? 0 : 0.4 }}
+    />
+  );
+}
 
 export function Experience() {
-  return (
-    <section id="experience" className="px-6 md:px-12 lg:px-24 py-20">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-sm uppercase tracking-widest text-muted-foreground mb-12"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          Experience
-        </motion.h2>
+  const listRef = useRef<HTMLOListElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 65%", "end 65%"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
-        <motion.div
-          className="space-y-12"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group grid md:grid-cols-[200px_1fr] gap-4 md:gap-8 p-6 rounded-lg hover:bg-card/50 transition-colors"
-              whileHover={{ x: 4 }}
+  return (
+    <Section id="experience" title="Experience">
+      <ol ref={listRef} className="relative">
+        {/* One continuous line behind every entry, filled as the reader scrolls. */}
+        <span
+          aria-hidden="true"
+          className="absolute top-2 bottom-0 left-0 md:left-[12rem] w-px bg-border"
+        />
+        <motion.span
+          aria-hidden="true"
+          className="absolute top-2 bottom-0 left-0 md:left-[12rem] w-px bg-primary origin-top"
+          style={{ scaleY: reduceMotion ? 1 : fill }}
+        />
+
+        {experiences.map((exp, index) => {
+          const current = exp.period.endsWith("Present");
+          return (
+            <li
+              key={exp.period}
+              className="md:grid md:grid-cols-[10rem_1fr] md:gap-x-8"
             >
-              <div className="text-sm text-muted-foreground font-mono">
+              <p className="hidden md:block pt-0.5 text-sm text-muted-foreground tabular-nums">
                 {exp.period}
                 <br />
                 {exp.experience}
-              </div>
+              </p>
 
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {exp.title} ·{" "}
-                    <span className="text-primary">{exp.company}</span>
-                  </h3>
-                </div>
+              <div
+                className={`relative pl-6 md:pl-8 ${
+                  index === experiences.length - 1 ? "pb-0" : "pb-10 md:pb-14"
+                }`}
+              >
+                <TimelineDot current={current} />
+                <p className="md:hidden mb-1 text-sm text-muted-foreground tabular-nums">
+                  {exp.period}, {exp.experience.toLowerCase()}
+                </p>
+                <h3 className="text-lg md:text-xl font-semibold leading-snug text-foreground">
+                  {exp.title}
+                </h3>
+                <p className="mt-0.5 font-medium text-muted-foreground">
+                  {exp.company}
+                </p>
 
-                <ul className="space-y-2">
-                  {exp.description.map((item, i) => (
-                    <motion.li
-                      key={i}
-                      className="text-muted-foreground leading-relaxed text-sm"
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: i * 0.05 }}
-                    >
-                      {item}
-                    </motion.li>
+                <ul className="mt-4 space-y-2 pl-4 list-disc marker:text-border text-sm md:text-[0.95rem] leading-relaxed text-muted-foreground max-w-prose">
+                  {exp.description.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {exp.skills.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.2, delay: skillIndex * 0.05 }}
-                    >
-                      <Badge
-                        variant="secondary"
-                        className="bg-primary/10 text-primary border-0 hover:bg-primary/20 transition-colors"
-                      >
-                        {skill}
-                      </Badge>
-                    </motion.div>
-                  ))}
-                </div>
+                <p className="mt-4 text-sm text-signal">
+                  {exp.skills.join(" / ")}
+                </p>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+            </li>
+          );
+        })}
+      </ol>
+    </Section>
   );
 }
